@@ -89,17 +89,18 @@ void FunkyMelodyAudioProcessor::analyseAudio(const juce::AudioBuffer<float>& buf
                 chroma[(size_t) pc] = chroma[(size_t) pc] * 0.92f + frame[(size_t) pc] * 0.08f;
 
             float best = -1.0e9f, second = -1.0e9f;
-            int bestKey = -1;
+            int bestKey = -1, bestMode = 1;
             for (int key = 0; key < 12; ++key)
                 for (int mode = 0; mode < 2; ++mode)
                 {
                     float score = 0.0f;
                     for (int pc = 0; pc < 12; ++pc)
                         score += chroma[(size_t) pc] * keyProfiles[(size_t) mode][(size_t) ((pc - key + 12) % 12)];
-                    if (score > best) { second = best; best = score; bestKey = key; }
+                    if (score > best) { second = best; best = score; bestKey = key; bestMode = mode; }
                     else if (score > second) second = score;
                 }
             detectedKey.store(bestKey);
+            detectedScale.store(bestMode);
             confidence.store(best > 0.0f ? juce::jlimit(0.0f, 1.0f, (best - second) / best) : 0.0f);
         }
     }
@@ -108,7 +109,7 @@ void FunkyMelodyAudioProcessor::analyseAudio(const juce::AudioBuffer<float>& buf
 juce::MidiFile FunkyMelodyAudioProcessor::makeMidiFile() const
 {
     const int key = autoDetect.load() && detectedKey.load() >= 0 ? detectedKey.load() : selectedKey.load();
-    const int scale = juce::jlimit(0, 3, selectedScale.load());
+    const int scale = autoDetect.load() ? juce::jlimit(0, 1, detectedScale.load()) : juce::jlimit(0, 3, selectedScale.load());
     const int style = juce::jlimit(0, 4, selectedStyle.load());
     const double bpm = hostSync.load() ? hostBpm.load() : 100.0;
     juce::MidiMessageSequence sequence;
