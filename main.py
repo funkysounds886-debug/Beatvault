@@ -116,15 +116,15 @@ def build_midi(style, key, scale, bpm, bars, seed):
             kick = [0, 1440, 2400]
             hats = [0, 480, 960, 1440, 1920, 2400, 2880, 3360]
         for pos in kick:
-            drum_events.extend([(start + pos, 1, 0x99, 36, 110),
-                                (start + pos + 90, 0, 0x89, 36, 0)])
+            drum_events.extend([(start + pos, 1, 0x90, 36, 110),
+                                (start + pos + 90, 0, 0x80, 36, 0)])
         for pos in snare:
-            drum_events.extend([(start + pos, 1, 0x99, 38, 96),
-                                (start + pos + 90, 0, 0x89, 38, 0)])
+            drum_events.extend([(start + pos, 1, 0x90, 38, 96),
+                                (start + pos + 90, 0, 0x80, 38, 0)])
         for pos in hats:
             if rng.random() > 0.12:
-                drum_events.extend([(start + pos, 1, 0x99, 42, rng.randint(45, 78)),
-                                    (start + pos + 55, 0, 0x89, 42, 0)])
+                drum_events.extend([(start + pos, 1, 0x90, 42, rng.randint(45, 78)),
+                                    (start + pos + 55, 0, 0x80, 42, 0)])
 
     tracks += [make_track("Chords", chord_events, 0),
                make_track("Melody", melody_events, 1),
