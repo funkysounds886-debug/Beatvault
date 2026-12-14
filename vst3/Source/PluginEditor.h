@@ -2,12 +2,13 @@
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
 
-class FunkyMelodyAudioProcessorEditor : public juce::AudioProcessorEditor
+class FunkyMelodyAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
     explicit FunkyMelodyAudioProcessorEditor(FunkyMelodyAudioProcessor&);
     void paint(juce::Graphics&) override;
     void resized() override;
+    void timerCallback() override { refreshStatus(); }
 private:
     void refreshStatus();
     void writeMidiAndDrag(bool drag);
