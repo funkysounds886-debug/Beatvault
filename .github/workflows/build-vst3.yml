@@ -1,0 +1,23 @@
+name: Build Windows VST3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "vst3/**"
+      - ".github/workflows/build-vst3.yml"
+jobs:
+  build-vst3:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure JUCE plugin
+        run: cmake -S vst3 -B vst3/build -A x64
+      - name: Build VST3
+        run: cmake --build vst3/build --config Release --parallel
+      - name: Upload VST3 bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: FUNKYSOUNDSS-MELODY-GEN-VST3
+          path: vst3/build/FUNKYSOUNDSS_Melody_Gen_artefacts/Release/VST3
+          if-no-files-found: error
