@@ -34,6 +34,7 @@ public:
     void setStyle(int style) { selectedStyle.store(style); }
     void setHostSync(bool enabled) { hostSync.store(enabled); }
     int getDetectedKey() const { return detectedKey.load(); }
+    int getDetectedScale() const { return detectedScale.load(); }
     float getDetectionConfidence() const { return confidence.load(); }
     double getHostBpm() const { return hostBpm.load(); }
     bool isHostPlaying() const { return hostPlaying.load(); }
@@ -50,7 +51,7 @@ private:
     void analyseAudio(const juce::AudioBuffer<float>& buffer);
     std::array<float, 12> chroma {};
     std::atomic<int> selectedKey { 0 }, selectedScale { 1 }, selectedStyle { 0 };
-    std::atomic<int> detectedKey { -1 };
+    std::atomic<int> detectedKey { -1 }, detectedScale { 1 };
     std::atomic<float> confidence { 0.0f };
     std::atomic<double> hostBpm { 120.0 };
     std::atomic<bool> hostPlaying { false }, hostSync { true }, autoDetect { true };
