@@ -22,6 +22,8 @@ juce_add_plugin(FUNKYSOUNDSS_Melody_Gen
   EDITOR_WANTS_KEYBOARD_FOCUS TRUE
   COPY_PLUGIN_AFTER_BUILD FALSE)
 
+juce_generate_juce_header(FUNKYSOUNDSS_Melody_Gen)
+
 target_sources(FUNKYSOUNDSS_Melody_Gen PRIVATE
   Source/PluginProcessor.cpp
   Source/PluginEditor.cpp)
